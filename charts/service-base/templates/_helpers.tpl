@@ -138,7 +138,10 @@ imagePullSecrets:
 {{- $env := concat (.Values.env | default (list)) (.Values.extraEnvVars | default (list)) -}}
 {{- if $env }}
 env:
-{{ toYaml $env | nindent 2 }}
+{{- /* Values are templated so one can be derived from another -- a hostname
+       from global.ingress.baseDomain, say. Without this an installation that
+       names only its domain has to restate every hostname built from it. */}}
+{{ tpl (toYaml $env) . | nindent 2 }}
 {{- end }}
 {{- end -}}
 

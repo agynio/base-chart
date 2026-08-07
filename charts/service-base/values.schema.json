@@ -20,7 +20,7 @@
     },
     "global": {
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": true,
       "properties": {
         "imageRegistry": {
           "type": "string",
@@ -42,7 +42,9 @@
     "image": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repository"],
+      "required": [
+        "repository"
+      ],
       "properties": {
         "registry": {
           "type": "string",
@@ -59,7 +61,11 @@
         },
         "pullPolicy": {
           "type": "string",
-          "enum": ["Always", "IfNotPresent", "Never"],
+          "enum": [
+            "Always",
+            "IfNotPresent",
+            "Never"
+          ],
           "default": "IfNotPresent"
         },
         "pullSecrets": {
@@ -122,7 +128,10 @@
           "default": false
         },
         "fsGroup": {
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 0,
           "default": null
         }
@@ -161,11 +170,15 @@
               "items": {
                 "type": "string"
               },
-              "default": ["ALL"]
+              "default": [
+                "ALL"
+              ]
             }
           },
           "default": {
-            "drop": ["ALL"]
+            "drop": [
+              "ALL"
+            ]
           }
         },
         "seccompProfile": {
@@ -174,7 +187,9 @@
           "properties": {
             "type": {
               "type": "string",
-              "enum": ["RuntimeDefault"],
+              "enum": [
+                "RuntimeDefault"
+              ],
               "default": "RuntimeDefault"
             }
           },
@@ -189,7 +204,9 @@
         "readOnlyRootFilesystem": true,
         "allowPrivilegeEscalation": false,
         "capabilities": {
-          "drop": ["ALL"]
+          "drop": [
+            "ALL"
+          ]
         },
         "seccompProfile": {
           "type": "RuntimeDefault"
@@ -274,7 +291,9 @@
                 }
               }
             },
-            "required": ["verbs"]
+            "required": [
+              "verbs"
+            ]
           },
           "default": []
         }
@@ -345,7 +364,11 @@
                 "default": "TCP"
               }
             },
-            "required": ["name", "port", "targetPort"]
+            "required": [
+              "name",
+              "port",
+              "targetPort"
+            ]
           },
           "default": [
             {
@@ -391,7 +414,10 @@
             "default": "TCP"
           }
         },
-        "required": ["name", "containerPort"]
+        "required": [
+          "name",
+          "containerPort"
+        ]
       },
       "default": [
         {
@@ -425,7 +451,10 @@
       "default": ""
     },
     "terminationGracePeriodSeconds": {
-      "type": ["integer", "null"],
+      "type": [
+        "integer",
+        "null"
+      ],
       "minimum": 0,
       "default": null
     },
@@ -552,7 +581,10 @@
           },
           "type": {
             "type": "string",
-            "enum": ["configMap", "secret"],
+            "enum": [
+              "configMap",
+              "secret"
+            ],
             "default": "configMap"
           },
           "mountPath": {
@@ -579,11 +611,18 @@
                   "type": "string"
                 }
               },
-              "required": ["key", "path"]
+              "required": [
+                "key",
+                "path"
+              ]
             }
           }
         },
-        "required": ["name", "sourceName", "mountPath"]
+        "required": [
+          "name",
+          "sourceName",
+          "mountPath"
+        ]
       },
       "default": []
     },
@@ -620,13 +659,19 @@
           "default": 3
         },
         "targetCPUUtilizationPercentage": {
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 1,
           "maximum": 100,
           "default": 80
         },
         "targetMemoryUtilizationPercentage": {
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 1,
           "maximum": 100,
           "default": null
@@ -651,16 +696,25 @@
                 "const": true
               }
             },
-            "required": ["enabled"]
+            "required": [
+              "enabled"
+            ]
           },
           "then": {
-            "required": ["minReplicas", "maxReplicas"],
+            "required": [
+              "minReplicas",
+              "maxReplicas"
+            ],
             "anyOf": [
               {
-                "required": ["targetCPUUtilizationPercentage"]
+                "required": [
+                  "targetCPUUtilizationPercentage"
+                ]
               },
               {
-                "required": ["targetMemoryUtilizationPercentage"]
+                "required": [
+                  "targetMemoryUtilizationPercentage"
+                ]
               },
               {
                 "properties": {
@@ -668,7 +722,9 @@
                     "minItems": 1
                   }
                 },
-                "required": ["metrics"]
+                "required": [
+                  "metrics"
+                ]
               }
             ]
           }
@@ -693,11 +749,19 @@
           "default": false
         },
         "minAvailable": {
-          "type": ["integer", "string", "null"],
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ],
           "default": null
         },
         "maxUnavailable": {
-          "type": ["integer", "string", "null"],
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ],
           "default": null
         }
       },
@@ -709,15 +773,22 @@
                 "const": true
               }
             },
-            "required": ["enabled"]
+            "required": [
+              "enabled"
+            ]
           },
           "then": {
             "oneOf": [
               {
-                "required": ["minAvailable"],
+                "required": [
+                  "minAvailable"
+                ],
                 "properties": {
                   "minAvailable": {
-                    "type": ["integer", "string"]
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
                   },
                   "maxUnavailable": {
                     "type": "null"
@@ -725,10 +796,15 @@
                 }
               },
               {
-                "required": ["maxUnavailable"],
+                "required": [
+                  "maxUnavailable"
+                ],
                 "properties": {
                   "maxUnavailable": {
-                    "type": ["integer", "string"]
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
                   },
                   "minAvailable": {
                     "type": "null"
@@ -788,7 +864,11 @@
                     },
                     "pathType": {
                       "type": "string",
-                      "enum": ["Exact", "Prefix", "ImplementationSpecific"]
+                      "enum": [
+                        "Exact",
+                        "Prefix",
+                        "ImplementationSpecific"
+                      ]
                     },
                     "servicePort": {
                       "oneOf": [
@@ -805,11 +885,17 @@
                       "default": "http"
                     }
                   },
-                  "required": ["path", "pathType"]
+                  "required": [
+                    "path",
+                    "pathType"
+                  ]
                 }
               }
             },
-            "required": ["host", "paths"]
+            "required": [
+              "host",
+              "paths"
+            ]
           },
           "default": [
             {
@@ -935,7 +1021,9 @@
                     "default": ""
                   }
                 },
-                "required": ["port"]
+                "required": [
+                  "port"
+                ]
               },
               "default": [
                 {
