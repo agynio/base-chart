@@ -135,7 +135,24 @@ imagePullSecrets:
 {{- end -}}
 
 {{- define "service-base.renderEnv" -}}
-{{- $env := concat (.Values.env | default (list)) (.Values.extraEnvVars | default (list)) -}}
+{{- $all := concat (.Values.env | default (list)) (.Values.extraEnvVars | default (list)) -}}
+{{- /* extraEnvVars overrides a name the chart already sets rather than adding a
+       second entry for it. Two entries for one name is what an installation
+       means by overriding, but Kubernetes keeps both and helm upgrade then
+       cannot order the patch: "The order in patch list ... doesn't match
+       $setElementOrder list", and the release fails. Last value wins, in the
+       position the name first appeared. */}}
+{{- $last := dict -}}
+{{- range $entry := $all -}}
+{{- $_ := set $last $entry.name $entry -}}
+{{- end -}}
+{{- $env := list -}}
+{{- range $entry := $all -}}
+{{- if hasKey $last $entry.name -}}
+{{- $env = append $env (get $last $entry.name) -}}
+{{- $_ := unset $last $entry.name -}}
+{{- end -}}
+{{- end -}}
 {{- if $env }}
 env:
 {{- /* Values are templated so one can be derived from another -- a hostname
